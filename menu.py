@@ -1,4 +1,3 @@
-
 from manajemen_data import ManajemenData
 
 
@@ -20,17 +19,13 @@ class Menu:
 
             if pilihan == "1":
                 self.menu_alumni()
-
             elif pilihan == "2":
                 self.menu_lowongan()
-
             elif pilihan == "3":
                 self.menu_cari()
-
             elif pilihan == "4":
                 print("Terima kasih telah menggunakan Alumni Track!")
                 break
-
             else:
                 print("Pilihan tidak valid.")
 
@@ -86,7 +81,6 @@ class Menu:
 
             elif pilihan == "5":
                 break
-
             else:
                 print("Pilihan tidak valid.")
 
@@ -105,10 +99,11 @@ class Menu:
                 kode = input("Masukkan Kode Lowongan: ")
                 posisi = input("Masukkan Posisi: ")
                 perusahaan = input("Masukkan Perusahaan: ")
-                batas = input("Masukkan Batas Lamaran: ")
+                lokasi = input("Masukkan Lokasi: ")
+                deskripsi = input("Masukkan Deskripsi: ")
 
                 berhasil, pesan = self.manajemen.tambah_lowongan(
-                    kode, posisi, perusahaan, batas
+                    kode, posisi, perusahaan, lokasi, deskripsi
                 )
                 print(pesan)
 
@@ -123,7 +118,6 @@ class Menu:
 
             elif pilihan == "3":
                 break
-
             else:
                 print("Pilihan tidak valid.")
 
@@ -160,6 +154,5 @@ class Menu:
 
             elif pilihan == "3":
                 break
-
             else:
-                print("Pilihan tidak valid.")
+                print("Pilihan tidak valid.") 
