@@ -5,6 +5,8 @@ class Menu:
     def __init__(self):
         self.manajemen = ManajemenData()
 
+    # ================= MENU UTAMA =================
+
     def menu_utama(self):
         while True:
             print("\n==== ALUMNI TRACK ====")
@@ -17,13 +19,17 @@ class Menu:
 
             if pilihan == "1":
                 self.menu_alumni()
+
             elif pilihan == "2":
                 self.menu_lowongan()
+
             elif pilihan == "3":
                 self.menu_cari()
+
             elif pilihan == "4":
                 print("Terima kasih telah menggunakan Alumni Track!")
                 break
+
             else:
                 print("Pilihan tidak valid.")
 
@@ -62,7 +68,6 @@ class Menu:
 
             elif pilihan == "3":
                 nim = input("Masukkan NIM alumni: ")
-
                 nama = input("Nama baru (kosongkan jika tetap): ")
                 tahun = input("Tahun lulus baru (kosongkan jika tetap): ")
                 status = input("Status baru (kosongkan jika tetap): ")
@@ -143,7 +148,7 @@ class Menu:
                     print("Data alumni tidak ditemukan.")
 
             elif pilihan == "2":
-                kata = input("Masukkan Kode, Posisi, atau Perusahaan: ")
+                kata = input("Masukkan Kode atau Posisi Lowongan: ")
                 hasil = self.manajemen.cari_lowongan(kata)
 
                 if hasil:
