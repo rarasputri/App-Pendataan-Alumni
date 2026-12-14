@@ -1,11 +1,13 @@
 from manajemen_data import ManajemenData
 
+
 class Menu:
     def __init__(self):
         self.manajemen = ManajemenData()
+
     def menu_utama(self):
         while True:
-            print("==== ALUMNI TRACK ====")
+            print("\n==== ALUMNI TRACK ====")
             print("1. Kelola Alumni")
             print("2. Kelola Lowongan")
             print("3. Cari Data")
@@ -24,62 +26,134 @@ class Menu:
                 break
             else:
                 print("Pilihan tidak valid.")
+
+    # ================= MENU ALUMNI =================
+
     def menu_alumni(self):
         while True:
-            print("==== KELOLA ALUMNI ====")
+            print("\n==== KELOLA ALUMNI ====")
             print("1. Tambah Alumni")
             print("2. Tampilkan Alumni")
             print("3. Ubah Alumni")
             print("4. Hapus Alumni")
-            print("5. Kembali ke Menu Utama")
+            print("5. Kembali")
 
             pilihan = input("Pilih menu: ")
 
             if pilihan == "1":
-                self.manajemen.tambah_alumni()
+                nim = input("Masukkan NIM: ")
+                nama = input("Masukkan Nama: ")
+                tahun = input("Masukkan Tahun Lulus: ")
+                status = input("Masukkan Status Pekerjaan: ")
+
+                berhasil, pesan = self.manajemen.tambah_alumni(
+                    nim, nama, tahun, status
+                )
+                print(pesan)
+
             elif pilihan == "2":
-                self.manajemen.tampilkan_alumni()
+                data = self.manajemen.tampilkan_alumni()
+
+                if not data:
+                    print("Belum ada data alumni.")
+                else:
+                    for alumni in data:
+                        alumni.tampilkan_data()
+
             elif pilihan == "3":
-                self.manajemen.ubah_alumni()
+                nim = input("Masukkan NIM alumni: ")
+
+                nama = input("Nama baru (kosongkan jika tetap): ")
+                tahun = input("Tahun lulus baru (kosongkan jika tetap): ")
+                status = input("Status baru (kosongkan jika tetap): ")
+
+                berhasil, pesan = self.manajemen.ubah_alumni(
+                    nim, nama, tahun, status
+                )
+                print(pesan)
+
             elif pilihan == "4":
-                self.manajemen.hapus_alumni()
+                nim = input("Masukkan NIM yang akan dihapus: ")
+
+                berhasil, pesan = self.manajemen.hapus_alumni(nim)
+                print(pesan)
+
             elif pilihan == "5":
                 break
+
             else:
                 print("Pilihan tidak valid.")
+
+    # ================= MENU LOWONGAN =================
+
     def menu_lowongan(self):
         while True:
-            print("==== KELOLA LOWONGAN ====")
+            print("\n==== KELOLA LOWONGAN ====")
             print("1. Tambah Lowongan")
             print("2. Tampilkan Lowongan")
-            print("3. Kembali ke Menu Utama")
+            print("3. Kembali")
 
             pilihan = input("Pilih menu: ")
 
             if pilihan == "1":
-                self.manajemen.tambah_lowongan()
+                kode = input("Masukkan Kode Lowongan: ")
+                posisi = input("Masukkan Posisi: ")
+                perusahaan = input("Masukkan Perusahaan: ")
+                batas = input("Masukkan Batas Lamaran: ")
+
+                berhasil, pesan = self.manajemen.tambah_lowongan(
+                    kode, posisi, perusahaan, batas
+                )
+                print(pesan)
+
             elif pilihan == "2":
-                self.manajemen.tampilkan_lowongan()
+                data = self.manajemen.tampilkan_lowongan()
+
+                if not data:
+                    print("Belum ada data lowongan.")
+                else:
+                    for lowongan in data:
+                        lowongan.tampilkan_lowongan()
+
             elif pilihan == "3":
                 break
+
             else:
                 print("Pilihan tidak valid.")
+
+    # ================= MENU PENCARIAN =================
+
     def menu_cari(self):
         while True:
-            print("==== CARI DATA ====")
+            print("\n==== CARI DATA ====")
             print("1. Cari Alumni")
             print("2. Cari Lowongan")
-            print("3. Kembali ke Menu Utama")
+            print("3. Kembali")
 
             pilihan = input("Pilih menu: ")
 
             if pilihan == "1":
-                kata_kunci = input("Masukkan NIM atau Nama Alumni: ")
-                self.manajemen.cari_alumni(kata_kunci)
+                kata = input("Masukkan NIM atau Nama Alumni: ")
+                hasil = self.manajemen.cari_alumni(kata)
+
+                if hasil:
+                    for alumni in hasil:
+                        alumni.tampilkan_data()
+                else:
+                    print("Data alumni tidak ditemukan.")
+
             elif pilihan == "2":
-                kode = input("Masukkan Kode Lowongan: ")
-                self.manajemen.cari_lowongan(kode)
+                kata = input("Masukkan Kode, Posisi, atau Perusahaan: ")
+                hasil = self.manajemen.cari_lowongan(kata)
+
+                if hasil:
+                    for lowongan in hasil:
+                        lowongan.tampilkan_lowongan()
+                else:
+                    print("Lowongan tidak ditemukan.")
+
             elif pilihan == "3":
                 break
+
             else:
                 print("Pilihan tidak valid.")
