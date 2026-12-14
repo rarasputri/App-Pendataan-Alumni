@@ -6,7 +6,7 @@ class Alumni:
         self.status = status
 
     def tampilkan_data(self):
-        print("=== DATA ALUMNI ===")
+        print("\n=== DATA ALUMNI ===")
         print(f"NIM              : {self.nim}")
         print(f"Nama             : {self.nama}")
         print(f"Tahun Lulus      : {self.tahun_lulus}")
@@ -21,7 +21,7 @@ class Lowongan:
         self.batas_lamaran = batas_lamaran
 
     def tampilkan_lowongan(self):
-        print("=== DATA LOWONGAN ===")
+        print("\n=== DATA LOWONGAN ===")
         print(f"Kode          : {self.kode}")
         print(f"Posisi        : {self.posisi}")
         print(f"Perusahaan    : {self.perusahaan}")
