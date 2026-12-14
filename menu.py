@@ -1,9 +1,12 @@
+
 from manajemen_data import ManajemenData
 
 
 class Menu:
     def __init__(self):
         self.manajemen = ManajemenData()
+
+    # ================= MENU UTAMA =================
 
     def menu_utama(self):
         while True:
@@ -17,13 +20,17 @@ class Menu:
 
             if pilihan == "1":
                 self.menu_alumni()
+
             elif pilihan == "2":
                 self.menu_lowongan()
+
             elif pilihan == "3":
                 self.menu_cari()
+
             elif pilihan == "4":
                 print("Terima kasih telah menggunakan Alumni Track!")
                 break
+
             else:
                 print("Pilihan tidak valid.")
 
@@ -36,7 +43,7 @@ class Menu:
             print("2. Tampilkan Alumni")
             print("3. Ubah Alumni")
             print("4. Hapus Alumni")
-            print("5. Kembali")
+            print("5. Kembali ke Menu Utama")
 
             pilihan = input("Pilih menu: ")
 
@@ -62,7 +69,6 @@ class Menu:
 
             elif pilihan == "3":
                 nim = input("Masukkan NIM alumni: ")
-
                 nama = input("Nama baru (kosongkan jika tetap): ")
                 tahun = input("Tahun lulus baru (kosongkan jika tetap): ")
                 status = input("Status baru (kosongkan jika tetap): ")
@@ -91,7 +97,7 @@ class Menu:
             print("\n==== KELOLA LOWONGAN ====")
             print("1. Tambah Lowongan")
             print("2. Tampilkan Lowongan")
-            print("3. Kembali")
+            print("3. Kembali ke Menu Utama")
 
             pilihan = input("Pilih menu: ")
 
@@ -128,7 +134,7 @@ class Menu:
             print("\n==== CARI DATA ====")
             print("1. Cari Alumni")
             print("2. Cari Lowongan")
-            print("3. Kembali")
+            print("3. Kembali ke Menu Utama")
 
             pilihan = input("Pilih menu: ")
 
